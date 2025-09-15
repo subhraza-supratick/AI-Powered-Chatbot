@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; }
+        .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h2 { text-align: center; }
+        #chatBox { height: 250px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 15px; background: #fafafa; }
+        .user { color: #007bff; }
+        .bot { color: #28a745; }
+        #message { width: 80%; padding: 8px; }
+        #sendBtn { padding: 8px 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>AI Chatbot</h2>
+        <div id="chatBox"></div>
+        <form id="chatForm">
+            <input type="text" id="message" placeholder="Type your message..." required>
+            <button type="submit" id="sendBtn">Send</button>
+        </form>
+    </div>
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        document.getElementById('chatForm').onsubmit = async function(e) {
+            e.preventDefault();
+            const msg = document.getElementById('message').value;
+            chatBox.innerHTML += `<div class='user'><b>You:</b> ${msg}</div>`;
+            document.getElementById('message').value = '';
+            const res = await fetch('/chat', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({message: msg})
+            });
+            const data = await res.json();
+            chatBox.innerHTML += `<div class='bot'><b>Bot:</b> ${data.response}</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        };
+    </script>
+</body>
+</html>
